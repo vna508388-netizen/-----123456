@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadratic Equation Solver</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+        linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+        url("https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:rgba(20,40,30,0.95);
+    border:3px solid #5bd46d;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 0 30px rgba(91,212,109,.3);
+    color:white;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:10px;
+    color:#7fff9f;
+    font-size:2rem;
+}
+
+.subtitle{
+    text-align:center;
+    color:#d6f5dd;
+    margin-bottom:30px;
+}
+
+.formula{
+    text-align:center;
+    font-size:1.5rem;
+    margin-bottom:25px;
+    color:#fff;
+    font-weight:bold;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:#d8ffe0;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#f8f8f8;
+    font-size:1rem;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:0 0 10px #7fff9f;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#5bd46d;
+    color:#122;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#7fff9f;
+    transform:translateY(-2px);
+}
+
+.result-box{
+    margin-top:25px;
+    padding:20px;
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    border-left:5px solid #7fff9f;
+}
+
+.result-title{
+    color:#7fff9f;
+    margin-bottom:10px;
+}
+
+.math-icons{
+    text-align:center;
+    font-size:1.3rem;
+    margin-bottom:20px;
+    color:#9cffb0;
+    letter-spacing:8px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#c0d8c6;
+    font-size:0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="math-icons">
+        ∑ &nbsp; π &nbsp; √ &nbsp; ∫ &nbsp; Δ &nbsp; x²
+    </div>
+
+    <h1 class="title">Quadratic Equation Solver</h1>
+
+    <p class="subtitle">
+        Mathematics Laboratory • Solve quadratic equations instantly
+    </p>
+
+    <div class="formula">
+        ax² + bx + c = 0
+    </div>
+
+    <div class="input-group">
+        <label>Coefficient a</label>
+        <input type="number" id="a" placeholder="Enter value of a">
+    </div>
+
+    <div class="input-group">
+        <label>Coefficient b</label>
+        <input type="number" id="b" placeholder="Enter value of b">
+    </div>
+
+    <div class="input-group">
+        <label>Coefficient c</label>
+        <input type="number" id="c" placeholder="Enter value of c">
+    </div>
+
+    <button onclick="solveEquation()">
+        Solve Equation
+    </button>
+
+    <div class="result-box">
+        <h3 class="result-title">Results</h3>
+        <div id="result">
+            Enter coefficients and click Solve.
+        </div>
+    </div>
+
+    <div class="footer">
+        Mathematics Classroom Simulation
+    </div>
+
+</div>
+
+<script>
+function solveEquation() {
+
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let c = parseFloat(document.getElementById("c").value);
+
+    if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        document.getElementById("result").innerHTML =
+            "Please enter all coefficients.";
+        return;
+    }
+
+    if (a === 0) {
+        document.getElementById("result").innerHTML =
+            "This is not a quadratic equation because a = 0.";
+        return;
+    }
+
+    let delta = b*b - 4*a*c;
+
+    if (delta > 0) {
+
+        let x1 = (-b + Math.sqrt(delta)) / (2*a);
+        let x2 = (-b - Math.sqrt(delta)) / (2*a);
+
+        document.getElementById("result").innerHTML = `
+            <strong>Two Real Roots</strong><br><br>
+            x₁ = ${x1.toFixed(4)}<br>
+            x₂ = ${x2.toFixed(4)}
+        `;
+    }
+
+    else if (delta === 0) {
+
+        let x = -b/(2*a);
+
+        document.getElementById("result").innerHTML = `
+            <strong>One Repeated Root</strong><br><br>
+            x = ${x.toFixed(4)}
+        `;
+    }
+
+    else {
+
+        let real = -b/(2*a);
+        let imag = Math.sqrt(-delta)/(2*a);
+
+        document.getElementById("result").innerHTML = `
+            <strong>Complex Roots</strong><br><br>
+            x₁ = ${real.toFixed(4)} + ${imag.toFixed(4)}i<br>
+            x₂ = ${real.toFixed(4)} - ${imag.toFixed(4)}i
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
